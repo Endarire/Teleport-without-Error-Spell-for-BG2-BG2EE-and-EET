@@ -1,5 +1,8 @@
-# Teleport without Error Spell for BG2, BG2EE, and EET
-This mod includes an arcane level 7 Alteration (or Conjuration via an install option) *Teleport without Error Spell* for BG2, BG2EE, and EET by Razfallow and updated by others.  (As of version 22 on the EE games, there's an install option to make it level 5 instead.)  The latest version uses OlvynChuru's Class Spell Tool to aid with intermod compatibility.
+# Teleport without Error Spell for oBG2, BGEE (with or without SoD), BG2EE, and EET
+This mod includes an arcane level 7 Alteration (or Conjuration via an install option) *Teleport without Error Spell* for oBG2, BGEE (with or without SoD), BG2EE, and EET by Razfallow and updated by others.  (As of version 22 on the EE games, there's an install option to make it level 5 instead.)  The latest version uses OlvynChuru's Class Spell Tool to aid with intermod compatibility.
+
+# Install Order
+If you use [Endless BG1](https://github.com/Gibberlings3/EndlessBG1), [Reflections of Destiny](https://github.com/subtledoctor/Reflections-of-Destiny), or/and [Transitions](https://github.com/Gibberlings3/transitions), install those before Teleport without Error because of how BG1 & SoD area programming works!
 
 # FROM ORIGINAL ENGLISH README (v16)
 
@@ -162,6 +165,20 @@ v22
 - New component 6 (any game): Teleport is a Conjuration spell instead of Alteration. The spell's school becomes Conjuration; the specialist ban moves from the Abjurer to the Diviner, in the spell and in Olvyn's Class Spell Tool list on the Enhanced Editions; the school word in the spell's and the scroll's descriptions changes in every language (new strings @68-@70 in each setup.tra).
 - Component 6: the Conjuration words of the Czech (Vyvolávání), Polish (Przywołania), Russian (Вызывания) and Italian (Evocazione) texts were not checked by a speaker; the French (Invocation), German (Beschwörung) and Spanish (Conjuración) ones follow the usual translations of the D&D school.
 - Teleport is now blocked in and out of The Vault's store room (VT0001, The Vault v8.5): it has no exits and is entered and left only through the Vault sentry, so teleporting into it could strand the party (`lib/twe-extra-areas.txt`, BLOCK). (Listed as v21.1 before; never released on its own.)
+
+v23
+- New component 3: Teleport spell for Baldur's Gate: Enhanced Edition, with or without Siege of Dragonspear. It offers the places the party has visited, read from the game's own world maps (BGEE's WORLDMAP, and SoD's SODMAP, whose areas aren't in BGEE's MASTAREA.2DA). The BG2 destination list, BG2 cutscenes and BG2 area-script changes are left out, since BG1 reuses the same area codes (AR0700 is the city of Baldur's Gate there).
+- Component 3 uses its own helper script (fix/RZtelep-bgee.baf) and dialog (invisiblecre/RZtelep-bgee.d): the region choices (Sword Coast, Dragonspear and the north, places added by mods) are on the first menu. The places where Teleport can't be cast come from lib/twe-extra-areas.txt, read with its BG2 lines left out and its BG1 lines, written with EET's BG.... codes, turned back into AR.... codes; lib/twe-mod-areas.txt is read the same way.
+- Teleport scrolls are now sold by Thalantyr (High Hedge, HIGHHEDG), Sorcerous Sundries (Baldur's Gate, STO0703; Siege of Dragonspear's copy of the shop, BDSORCSC) and Siege of Dragonspear's quartermaster Belegarm (BDBELEG3, his scroll and potion store), on BGEE and EET. Infinite stock by default; the stock options 9003 and 9200-9203 change it like the other shops' stock. The price stays at 3000 gold.
+- Components 5 (level 5), 9040 and 9041 (cutscene skip and instant teleport) now also install on BGEE; component 2 (BG2 NPC and stronghold quests) now needs a BG2 game. Every component that needs the spell also accepts component 3.
+- The vendor list (9010) names Thalantyr, both Sorcerous Sundries shops and the SoD quartermaster, and its journal note is also given at the Friendly Arm Inn and Coast Way Crossing (BGEE, EET).
+- Siege of Dragonspear's chapter 13 ending is now blocked (never offered, no casting there) on BGEE and EET: the Flaming Fist jail (BD0104), the Abandoned Sewers (BD6000), the Ambush (BD6100) and the Sewers Exit (BD6200). Teleporting out would skip or stall the ending, and teleporting back in later could rerun the jail and ambush scripts. Found by reading the area scripts of every SoD place Teleport offers (sod_softlock_scan.py in the work folder); the other SoD places have normal exits and quest scripts that wait for the party.
+- Siege of Dragonspear's chapter 13 (bd_plot 600, after the party leaves Avernus, to 690, the ambush that ends SoD): Teleport can't be cast anywhere, on BGEE and EET, since the story moves the party itself.
+- BGEE: Siege of Dragonspear replaces the Sword Coast map with its own (SetWorldmap("SODMAP"), bd_plot 60, when the army leaves Baldur's Gate), so from then on Teleport no longer offers places that are not on SoD's map. The test is bd_plot below 60, not SoD's start: Endless BG1, Transitions and Reflections of Destiny move Korlasz's tomb into BG1, where bd_plot reaches 40-51 while the Sword Coast map is still in use (checked in each mod's code).
+- BGEE: Teleport can't be cast in SoD's Baldur's Gate (BD00xx, BD01xx: the prologue city, the palace, Korlasz's tomb). No map Teleport can reach on BGEE leads back there, so leaving by Teleport could strand the party outside SoD. New "//BGEE " lines in lib/twe-extra-areas.txt are read on BGEE only.
+- EET is left as it is on purpose: its world map keeps every place, so places are never taken out of the menu as the story moves on.
+- The stock options' names now list Thalantyr, Sorcerous Sundries and the SoD quartermaster; the English texts @59 and @60 mention component 3 and BGEE.
+- Install-tested on private BGEE (with SoD), BGEE (without SoD), EET and BG2:EE copies; every uninstall left WeiDU.log and the override folder as before.
 
 Thanks to Claude AI for the coding help! Alleluia!
 
