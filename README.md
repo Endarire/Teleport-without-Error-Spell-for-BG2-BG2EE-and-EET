@@ -180,6 +180,13 @@ v23
 - The stock options' names now list Thalantyr, Sorcerous Sundries and the SoD quartermaster; the English texts @59 and @60 mention component 3 and BGEE.
 - Install-tested on private BGEE (with SoD), BGEE (without SoD), EET and BG2:EE copies; every uninstall left WeiDU.log and the override folder as before.
 
+## Version v24 (maintenance update, 2026-12-09)
+- New component 7 (needs EEex component 1 or IEX; BGEE, BG2:EE, EET): the Teleport dialogue gets the reply "A place on the world map". It opens the world map with a "Warp here" button next to Travel. The button works only for places the party could walk to from where it is, over the world map's own routes, and not for places this mod blocks. The party arrives at the entrance it would use if it had walked there (the entrance the last leg of the shortest route leads to), at once: no travel time passes and there are no random encounters. The dialogue's lists of destinations stay as they were.
+- Component 7 also works from inside houses and dungeons: each area is matched to the world-map place that leads to it (read from the area exits when the component is installed).
+- Component 7 reads the world maps when it is installed, so install it after mods that add places to the world map.
+- Area list (lib/twe-extra-areas.txt) updated for the mods checked on 2026-12-08/09: The Darkest Day's 13 cutscene and jail maps are now blocked under the names they get when TDD installs (ARCT11, DDCT03, DDC105, DDCT10, DDC110, DDX110, DDC160, DDC133, DDCT33, DDC119, DDCT19, DDCT80, DDC19X; the older 8-character lines matched nothing); Yoshimo's Remorse's meeting place YYAR01 and Edwin Romance's Banco lair ARBASE are blocked; Check the Bodies' Ruathym Island AR3588 is never offered (no road off the island). Zakrion, Lichdom, Beaurin, Ascension, Sarevok Romance/Friendship and Nalia at Last add no areas; the new areas of Hidden Adventures, ToBR, HTaM and BG1 NPCs have normal exits.
+- Test script twe24_test.py (TWE folder): install 0 and 7 on an EET copy with EEex, uninstall identical; the Lua was checked with stand-ins for the engine (routes, arrival points, the button's checks). Not tested in a running game.
+
 Thanks to Claude AI for the coding help! Alleluia!
 
 This mod was created using the following utilities:
